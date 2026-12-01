@@ -175,7 +175,8 @@ structure IsIsometryFixingExterior (n : ℕ) (T : ℝ) (Ψ : E n ≃ E n)
   isometry : ∀ x, g x = (D Ψ x)ᵀ * g' (Ψ x) * D Ψ x
 
 /-- Main theorem: for `n ≥ 2`, two metrics that are Minkowskian outside the box
-`M₀` and have the same Cauchy data set on `∂M₀` agree up to a diffeomorphism that is
+`M₀ = [-T, T] × B̄ ⊆ ℝ^{1+n}`, where `B = (-1, 1)ⁿ`, 
+and have the same Cauchy data set on `∂M₀` agree up to a diffeomorphism that is
 the identity outside `M₀`. -/
 theorem main (n : ℕ) (hn : 2 ≤ n) (T : ℝ) (hT : 0 < T) (g g' : MatrixField n)
     (hg : IsAdmissibleMetric n T g) (hg' : IsAdmissibleMetric n T g')

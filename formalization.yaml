@@ -33,9 +33,10 @@ sources:
       - "Matti Lassas"
       - "Lauri Oksanen"
       - "Mikko Salo"
-    id: "TODO: hexagon:26MM.NNNNNv1"
-    type: "paper"
+    id: "hexagon:2611.01217v1"
+    type: "preprint"
     relationship: "formalizes"
+    author_endorsement: "participated"
     note: >-
       The main theorem formalizes Corollary 1.4 of the paper, in the special
       case described under fidelity.
@@ -84,7 +85,10 @@ sources:
     relationship: "background"
     note: "Borel's lemma with parameters, proved in the formalization."
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-11-29-000109 v1"
+    relationship: "independent"
+    note: "Formalizes a Riemannian version of the problem."
 
 status:
   scope: >-
@@ -94,7 +98,7 @@ status:
     the strength the main theorem needs (docs/weakening.md).
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -112,7 +116,7 @@ automation:
         spend_usd: "not tracked"
         hardware: "local machine; HPC compute node with 32 cores and 192 GB"
       prompting_notes: >-
-        The paper was turned into a blueprint and the comparator challenge
+        The paper was turned into a blueprint and the Comparator challenge
         with Claude, then agents formalized the proof, first modulo cited
         facts and then proving those facts.
   spend_usd: "not tracked"
@@ -130,10 +134,12 @@ fidelity:
     of values and differentials instead of the usual (u, ∂_ν u) formulation.
 
 review:
-  status: "Comparator challenge was reviewed by the authors"
+  status: "author-verified"
   reviewers:
     - "Lauri Oksanen"
   notes: >-
+    The authors of the paper verified the Comparator challenge (Challenge.lean).
+    The proof was not reviewed; its correctness rests on the Comparator check.
     The specialization of Corollary 1.4 of the paper avoids technical
     difficulties but preserves the features of interest.
 
@@ -144,6 +150,6 @@ alignment:
       lean: "LorentzianCalderon.main"
       module: "Challenge"
       status: "proved"
-      note: "Proved in LorentzianCalderon/Main.lean, re-exported by Solution."
+      note: "Proved in LorentzianCalderon/Main.lean."
 
 acknowledgements: "Mathlib"
